@@ -1,0 +1,93 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: content/posts
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: summary
+        label: Summary
+        type: text
+      # The post body is an ordered list of blocks. Add, reorder and delete
+      # them in the editor. Text and pictures alternate as needed.
+      - name: sections
+        label: Post content
+        type: block
+        list: true
+        blockKey: type
+        blocks:
+          - name: text
+            label: Text
+            fields:
+              - name: body
+                label: Text
+                type: rich-text
+          - name: image
+            label: Single picture
+            fields:
+              - name: src
+                label: Picture
+                type: image
+              - name: alt
+                label: Alt text (describe what is in the picture)
+                type: string
+                required: true
+              - name: caption
+                label: Caption (visible text under the picture, optional)
+                type: string
+          - name: gallery
+            label: Gallery (several pictures, thumbnail strip)
+            fields:
+              - name: items
+                label: Pictures
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Picture
+                    type: image
+                  - name: alt
+                    label: Alt text (describe what is in the picture)
+                    type: string
+                    required: true
+                  - name: caption
+                    label: Caption (visible text under the picture, optional)
+                    type: string
+
+  - name: links
+    label: Home page links
+    type: file
+    path: data/links.yml
+    fields:
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+          - name: logo
+            label: Logo
+            type: image
